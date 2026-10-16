@@ -1,11 +1,11 @@
 import pandas as pd
 import os
-import logging
+from src.logger import get_logger
 from typing import Iterator
 from datetime import datetime
 
 CHUNK_SIZE = 50000
-logger = logging.getLogger(__name__)
+logger = get_logger(__name__)
 
 def read_csv_in_chunks(path_file:str, ukuran_potongan:int) -> Iterator[pd.DataFrame]:
     logger.info("mulai membaca %s", os.path.basename(path_file))
