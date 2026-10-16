@@ -23,9 +23,8 @@ def get_logger(nama:str) -> logging.Logger:
         console_handler = logging.StreamHandler()
         console_handler.setLevel(logging.INFO)
 
-        # Buat handler file (logs/pipeline.log0), level DEBUG
+        # Buat handler file (logs/pipeline.log), level DEBUG
         log_file_path = logs_dir / "pipeline.log"
-        print(log_file_path)
         file_handler = logging.FileHandler(log_file_path, encoding="utf-8")
         file_handler.setLevel(logging.DEBUG)
 
