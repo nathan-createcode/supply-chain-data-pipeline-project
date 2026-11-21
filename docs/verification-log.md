@@ -1,9 +1,10 @@
 ## 8.1 Rekonsiliasi jumlah baris
 
-- Kamu menulis `scripts/reconcile.py` sendiri: `count_file_rows`, `count_table_rows`, dan `main`.
-- Perbaikan yang kamu buat: `len(potongan)` (bukan `potongan`), `return` di luar loop, nama tabel lewat f-string `{nama_tabel}`, dan judul kolom lewat `print` teks biasa.
+- Saya menulis `scripts/reconcile.py` sendiri: `count_file_rows`, `count_table_rows`, dan `main`.
+- Perbaikan yang saya buat: `len(potongan)` (bukan `potongan`), `return` di luar loop, nama tabel lewat f-string `{nama_tabel}`, dan judul kolom lewat `print` teks biasa.
 - `python scripts/reconcile.py` gagal dengan `ModuleNotFoundError: No module named 'src'`. Yang berhasil: **`python -m scripts.reconcile`**, dari folder utama.
 - Hasil: **kesembilan tabel COCOK** (file CSV sama dengan `COUNT(*)` di tabel Bronze), termasuk `order_reviews` 99224.
+
 
 ## 8.2 Pemeriksaan isi data (di ekstensi PostgreSQL)
 
@@ -19,14 +20,19 @@
 **Idempotensi (lulus):** `python -m src.main` dijalankan ulang. Jumlah baris orders tetap 99441, sementara `MAX(_ingested_at)` berubah dari 2026-10-18 menjadi 2026-11-17. Artinya tabel dimuat ulang (`replace`) tanpa baris dobel.
 
 **Uji kegagalan:**
-- **Password salah:** pipeline tetap sukses semua, padahal `.env` terbukti tersimpan. Penyebabnya **dugaan**: PostgreSQL lokal tidak memeriksa password untuk koneksi dari `localhost`. Kita belum melihat pengaturan servernya.
-- **Port salah (5999):** berhasil. Program berhenti sendiri dengan baris `ERROR ... Connection refused`, tercatat di terminal dan di `logs/pipeline.log`. Tidak ada log "selesai" yang berpura-pura sukses, dan `engine ditutup` tetap muncul.
-- **Dikembalikan ke normal:** run terakhir 9 file "sukses".
+- **Password salah:** pipeline tetap sukses semua, padahal `.env` terbukti tersimpan. **bukti:** pg_hba_file_rules, baris 127.0.0.1 dan ::1 bernilai trust, baris scram-sha-256 ada di bawahnya. **alasan:** PostgreSQL memakai aturan pertama yang cocok, jadi password tidak pernah ditanyakan. **Query untuk mengecek:** "SELECT type, address, auth_method FROM pg_hba_file_rules;". **Satu kalimat peringatan:** trust aman untuk mesin belajar lokal, tidak untuk server sungguhan
+- **Port salah (5999):** berhasil. Program berhenti sendiri dengan baris `ERROR ... Connection refused`, tercatat di terminal dan di `logs/pipeline.log`. Tidak ada log "selesai" yang berpura-pura sukses, dan `engine ditutup` tetap muncul, port tetap gagal karena servernya tidak ditemukan.
+- **Dikembalikan ke normal:** run terakhir 9 file "sukses" dan baris DB_PASSWORD sudah dicek dengan mata dan benar.
 
 ## Hal-hal yang ditemukan di sepanjang jalan
 
-- **Tutorial kurang tepat** di tiga tempat: perintah `python scripts/reconcile.py`, kalimat "semua `text`" di 8.2.1, dan uji password salah (tidak bisa memicu kegagalan di komputermu).
+- **Tutorial kurang tepat** di tiga tempat: perintah `python scripts/reconcile.py`, kalimat "semua `text`" di 8.2.1, dan uji password salah (tidak bisa memicu kegagalan di komputer saya) karena PostgreSQL lokal memakai trust untuk localhost".
 - **`logs/*.log` tidak tampil di Explorer**, tapi filenya ada dan berfungsi. Penyebabnya pola `**/*.log` di **Files: Exclude** (bukan `.gitignore`). Baca lognya lewat terminal: `Get-Content logs\pipeline.log -Tail 10`. Menghapus pola itu opsional.
 - Ada file lama `logs/log.pipeline.log` (nama terbalik, sisa September). Tidak mengganggu.
 - Judul kolom di `reconcile.py` masih tertulis `nama_table`. Kosmetik.
 
+## Yang belum diuji
+Jalur gagal ValueError di config.py: akan diuji di 9.2.2.
+MissingFilesError: akan diuji di 9.2.3.
+DownloadError: belum ada rencana tesnya, karena pseudocode Bagian 9 tidak mencakupnya. Jangan tulis seolah ikut diuji. (Aku sebelumnya bilang "dua di antaranya" dan itu benar, tapi tiganya perlu kamu tulis jelas mana yang punya rencana.)
+Opsional: $LASTEXITCODE setelah run yang gagal belum dicek.
