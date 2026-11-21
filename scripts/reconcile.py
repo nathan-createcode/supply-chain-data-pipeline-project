@@ -34,7 +34,7 @@ def main():
             status = "COCOK" if hitung_file == hitung_tabel else "TIDAK COCOK"
             baris_hasil.append(f"{nama_tabel} | {hitung_file} | {hitung_tabel} | {status}")
 
-    print("nama_table | hitung_file | hitung_tabel | status")
+    print("nama_tabel | hitung_file | hitung_tabel | status")
     print("\n".join(baris_hasil))
 
 if __name__ == "__main__":

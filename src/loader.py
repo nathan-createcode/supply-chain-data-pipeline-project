@@ -26,6 +26,6 @@ def load_file_to_bronze(path_file: Path, engine: Engine, ukuran_potongan: int) -
 
             total += len(potongan)
             logger.info(f"Memuat {total}")
-    logger.info(f"selesai nama_table:{nama_tabel} | total:{total}")
+    logger.info(f"selesai nama_tabel:{nama_tabel} | total:{total}")
     return total
 
