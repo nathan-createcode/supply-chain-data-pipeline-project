@@ -31,8 +31,12 @@
 - Ada file lama `logs/log.pipeline.log` (nama terbalik, sisa September). Tidak mengganggu.
 - Judul kolom di `reconcile.py` masih tertulis `nama_table`. Kosmetik.
 
-## Yang belum diuji
-Jalur gagal ValueError di config.py: akan diuji di 9.2.2.
-MissingFilesError: akan diuji di 9.2.3.
-DownloadError: belum ada rencana tesnya, karena pseudocode Bagian 9 tidak mencakupnya. Jangan tulis seolah ikut diuji. (Aku sebelumnya bilang "dua di antaranya" dan itu benar, tapi tiganya perlu kamu tulis jelas mana yang punya rencana.)
-Opsional: $LASTEXITCODE setelah run yang gagal belum dicek.
+## Status pengujian jalur gagal
+
+Setelah Bagian 9, dua dari empat jalur gagal yang sebelumnya belum diuji sudah punya tes otomatis.
+
+- `ValueError` di `config.py`: sudah diuji di `tests/test_config.py`. Tesnya menulis file `.env` sementara tanpa `DB_PASSWORD`, lalu memastikan `load_settings` melempar `ValueError`. Saat dijalankan setelah tes pertama, tes ini awalnya gagal dengan `DID NOT RAISE`, tetapi lulus kalau dijalankan sendirian. Kemungkinan besar `load_dotenv` dari tes pertama meninggalkan nilai di environment, dan penyebab itu belum saya periksa langsung. Setelah `monkeypatch.delenv("DB_PASSWORD", raising=False)` ditambahkan, keenam tes lulus berurutan.
+- `MissingFilesError`: sudah diuji di `tests/test_download.py`. Tesnya membuat 8 dari 9 file CSV di folder sementara, lalu memastikan `validate_files` melempar `MissingFilesError` saat diberi daftar 9 nama yang diharapkan.
+- `DownloadError`: belum diuji. Pseudocode Bagian 9 tidak mencakupnya, dan jalur gagal `download_dataset` belum pernah saya jalankan.
+- Kode keluar (`$LASTEXITCODE`) setelah run yang gagal: belum dicek. `sys.exit(1)` di `main.py` seharusnya menghasilkan nilai 1, tetapi saya belum memeriksanya. Ini opsional.
+git a
