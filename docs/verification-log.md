@@ -26,10 +26,10 @@
 
 ## Hal-hal yang ditemukan di sepanjang jalan
 
-- **Tutorial kurang tepat** di tiga tempat: perintah `python scripts/reconcile.py`, kalimat "semua `text`" di 8.2.1, dan uji password salah (tidak bisa memicu kegagalan di komputer saya) karena PostgreSQL lokal memakai trust untuk localhost".
+- **Tutorial kurang tepat** di tiga tempat: perintah `python scripts/reconcile.py`, kalimat "semua `text`" di 8.2.1, dan uji password salah (tidak bisa memicu kegagalan di komputer saya) karena PostgreSQL lokal memakai trust untuk localhost.
 - **`logs/*.log` tidak tampil di Explorer**, tapi filenya ada dan berfungsi. Penyebabnya pola `**/*.log` di **Files: Exclude** (bukan `.gitignore`). Baca lognya lewat terminal: `Get-Content logs\pipeline.log -Tail 10`. Menghapus pola itu opsional.
 - Ada file lama `logs/log.pipeline.log` (nama terbalik, sisa September). Tidak mengganggu.
-- Judul kolom di `reconcile.py` masih tertulis `nama_table`. Kosmetik.
+- nama_table diganti menjadi nama_tabel, lalu python -m scripts.reconcile dijalankan ulang dan kesembilan tabel tetap COCOK. Buktinya ada di terminalmu tadi.
 
 ## Status pengujian jalur gagal
 
@@ -39,4 +39,3 @@ Setelah Bagian 9, dua dari empat jalur gagal yang sebelumnya belum diuji sudah p
 - `MissingFilesError`: sudah diuji di `tests/test_download.py`. Tesnya membuat 8 dari 9 file CSV di folder sementara, lalu memastikan `validate_files` melempar `MissingFilesError` saat diberi daftar 9 nama yang diharapkan.
 - `DownloadError`: belum diuji. Pseudocode Bagian 9 tidak mencakupnya, dan jalur gagal `download_dataset` belum pernah saya jalankan.
 - Kode keluar (`$LASTEXITCODE`) setelah run yang gagal: belum dicek. `sys.exit(1)` di `main.py` seharusnya menghasilkan nilai 1, tetapi saya belum memeriksanya. Ini opsional.
-git a
