@@ -5,3 +5,7 @@ logs/
 __pycache__/
 .pytest_cache/
 scratch_*.py
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+dbt/.user.yml
