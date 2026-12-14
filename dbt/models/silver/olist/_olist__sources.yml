@@ -1,0 +1,39 @@
+version: 2
+sources:
+  - name: olist
+    description: "Data mentah Olist yang dimuat Tahap 1 (Bronze)."
+    schema: "{{ var('bronze_schema', 'bronze') }}"
+    tables:
+      - name: olist_customers_dataset
+        description: "Data pelanggan per pesanan beserta lokasinya."
+        columns:
+          - name: customer_id
+            data_tests: [not_null, unique]
+      - name: olist_geolocation_dataset
+        description: "Koordinat untuk awalan kode pos di Brasil."
+      - name: olist_order_items_dataset
+        description: "Barang di dalam tiap pesanan, harga, dan ongkos kirim."
+      - name: olist_order_payments_dataset
+        description: "Pembayaran tiap pesanan: metode, cicilan, dan nilai."
+      - name: olist_order_reviews_dataset
+        description: "Skor dan komentar ulasan pelanggan."
+      - name: olist_orders_dataset
+        description: "Pesanan beserta status dan waktu tiap tahapnya."
+        columns:
+          - name: order_id
+            data_tests: [not_null, unique]
+      - name: olist_products_dataset
+        description: "Data produk: kategori dan ukuran."
+        columns:
+          - name: product_id
+            data_tests: [not_null, unique]
+      - name: olist_sellers_dataset
+        description: "Data penjual dan lokasinya."
+        columns:
+          - name: seller_id
+            data_tests: [not_null, unique]
+      - name: product_category_name_translation
+        description: "Terjemahan nama kategori dari Portugis ke Inggris."
+        columns:
+          - name: product_category_name
+            data_tests: [not_null, unique]
